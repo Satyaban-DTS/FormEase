@@ -1,0 +1,15 @@
+node_modules
+dist
+*.js.map
+*.d.ts.map
+dev.db
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+out/
+coverage/
+playwright-report/
+test-results/
+release/

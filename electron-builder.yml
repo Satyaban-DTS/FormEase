@@ -1,0 +1,73 @@
+appId: com.formease.desktop
+productName: FormEase
+copyright: Copyright © 2026 Das Tech Solution
+npmRebuild: false
+
+publish:
+  provider: github
+  owner: dastechsolution
+  repo: formease
+
+directories:
+  output: release/${version}
+  buildResources: resources
+
+files:
+  - dist/**/*
+  - package.json
+
+extraResources:
+  - from: resources/fonts
+    to: fonts
+  - from: resources/tesseract
+    to: tesseract
+  - from: resources/icons
+    to: icons
+
+asarUnpack:
+  - node_modules/sharp/**/*
+  - node_modules/@img/**/*
+  - node_modules/better-sqlite3/**/*
+
+win:
+  icon: resources/icons/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  # Code signing is driven by CSC_LINK and CSC_KEY_PASSWORD environment variables in CI.
+  signtoolOptions:
+    publisherName: FormEase
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: FormEase
+  uninstallDisplayName: FormEase ${version}
+
+portable:
+  artifactName: FormEase-${version}-Portable-${arch}.exe
+
+mac:
+  icon: resources/icons/icon.png
+  category: public.app-category.utilities
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+    - target: zip
+      arch:
+        - arm64
+        - x64
+  # Notarization uses APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, and APPLE_TEAM_ID env vars on macOS CI.

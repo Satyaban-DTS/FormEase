@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* FormEase brand colours */
+  --brand-primary: 234 85% 58%;
+  --brand-secondary: 262 83% 58%;
+
+  --background: 220 25% 98%;
+  --foreground: 224 71% 4%;
+  --card: 0 0% 100%;
+  --card-foreground: 224 71% 4%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 224 71% 4%;
+  --primary: 234 85% 58%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 14% 96%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 220 14% 95%;
+  --muted-foreground: 220 9% 46%;
+  --accent: 226 100% 97%;
+  --accent-foreground: 234 85% 48%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 234 85% 58%;
+  --radius: 0.75rem;
+
+  /* Sidebar */
+  --sidebar-bg: 224 44% 9%;
+  --sidebar-fg: 218 18% 68%;
+  --sidebar-active-bg: 234 85% 58%;
+  --sidebar-active-fg: 0 0% 100%;
+  --sidebar-hover-bg: 223 35% 15%;
+  --sidebar-width: 248px;
+}
+
+.dark {
+  --background: 224 44% 6%;
+  --foreground: 213 31% 92%;
+  --card: 224 40% 9%;
+  --card-foreground: 213 31% 92%;
+  --popover: 224 40% 9%;
+  --popover-foreground: 213 31% 92%;
+  --primary: 234 89% 66%;
+  --primary-foreground: 224 44% 7%;
+  --secondary: 222 32% 15%;
+  --secondary-foreground: 213 31% 92%;
+  --muted: 222 32% 14%;
+  --muted-foreground: 218 18% 60%;
+  --accent: 224 35% 16%;
+  --accent-foreground: 234 89% 74%;
+  --destructive: 0 63% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 222 30% 17%;
+  --input: 222 30% 17%;
+  --ring: 234 89% 66%;
+
+  --sidebar-bg: 224 48% 6%;
+  --sidebar-fg: 218 18% 62%;
+  --sidebar-active-bg: 234 89% 66%;
+  --sidebar-active-fg: 224 44% 7%;
+  --sidebar-hover-bg: 223 35% 12%;
+}
+
+* {
+  box-sizing: border-box;
+  border-color: hsl(var(--border));
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Segoe UI', 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+}
+
+/* Sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.45);
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+  /* Prevent text selection during drag */
+  user-select: none;
+}
+
+/* Allow text selection in content areas */
+p, h1, h2, h3, h4, h5, h6, span.selectable, input, textarea {
+  user-select: text;
+}
+
+/* Electron drag region */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Dark-mode surface & typography adapters for tool studio cards */
+.dark .bg-white {
+  background-color: hsl(var(--card));
+}
+.dark .bg-slate-50,
+.dark .bg-slate-50\/70,
+.dark .bg-slate-100 {
+  background-color: hsl(var(--muted));
+}
+.dark .border-slate-200,
+.dark .border-slate-100,
+.dark .border-slate-300 {
+  border-color: hsl(var(--border));
+}
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: hsl(var(--foreground));
+}
+.dark .text-slate-700,
+.dark .text-slate-600,
+.dark .text-slate-500 {
+  color: hsl(var(--muted-foreground));
+}
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--border));
+}

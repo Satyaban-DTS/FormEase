@@ -1,0 +1,108 @@
+
+> formease@1.0.0 dev
+> electron-vite dev
+
+[36mvite v8.3.8 [32mbuilding ssr environment for development...[36m[39m
+transforming...
+✓ 43 modules transformed.
+rendering chunks...
+dist/main/image.worker.js                           1.44 kB
+dist/main/pdf.worker.js                             1.83 kB
+dist/main/chunks/bmp-BBUSGEeg.js                    4.61 kB
+dist/main/chunks/pdf.processor-DC8CwaCL.js         17.84 kB
+dist/main/chunks/signature.processor-c0wNTxuo.js   43.52 kB
+dist/main/index.js                                114.86 kB
+
+[32m✓ built in 179ms[39m
+[32m
+electron main process built successfully[39m
+[90m
+-----
+[39m
+[36mvite v8.3.8 [32mbuilding ssr environment for development...[36m[39m
+transforming...
+✓ 3 modules transformed.
+rendering chunks...
+dist/preload/index.js  7.04 kB
+
+[32m✓ built in 29ms[39m
+[32m
+electron preload scripts built successfully[39m
+[90m
+-----
+[39m
+Port 5173 is in use, trying another one...
+[32mdev server running for the electron renderer process at:
+[39m
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5174[22m/[39m
+[2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+[32m
+starting electron app...
+[39m
+
+12:15:43.421 > FormEase main process starting { version: '1.0.0', platform: 'win32' }
+12:15:43.541 > Database initialization failed DrizzleError: Failed to run the query '
+CREATE TABLE `projects` (
+	`id` text PRIMARY KEY NOT NULL,
+	`name` text NOT NULL,
+	`description` text DEFAULT '' NOT NULL,
+	`application_id` text,
+	`preset_id` text,
+	`status` text DEFAULT 'active' NOT NULL,
+	`output_dir` text,
+	`created_at` text NOT NULL,
+	`updated_at` text NOT NULL,
+	`deleted_at` text,
+	FOREIGN KEY (`application_id`) REFERENCES `applications`(`id`) ON UPDATE no action ON DELETE set null,
+	FOREIGN KEY (`preset_id`) REFERENCES `presets`(`id`) ON UPDATE no action ON DELETE set null
+);
+'
+    at BetterSQLiteSession.run (E:\ClaudeApps\FormEase\node_modules\drizzle-orm\sqlite-core\session.cjs:182:13)
+    at SQLiteSyncDialect.migrate (E:\ClaudeApps\FormEase\node_modules\drizzle-orm\sqlite-core\dialect.cjs:681:21)
+    at migrate (E:\ClaudeApps\FormEase\node_modules\drizzle-orm\better-sqlite3\migrator.cjs:27:14)
+    at initDatabase (E:\ClaudeApps\FormEase\dist\main\index.js:826:50)
+    at E:\ClaudeApps\FormEase\dist\main\index.js:3110:9
+12:15:43.543 > Registering IPC handlers {
+  channels: [
+    'settings:get',         'settings:set',
+    'settings:getAll',      'system:getInfo',
+    'system:getVersion',    'project:list',
+    'project:create',       'project:delete',
+    'dialog:openFile',      'dialog:openDirectory',
+    'dialog:saveFile',      'db:backup',
+    'db:restore',           'db:cleanupHistory',
+    'recentFiles:list',     'image:inspect',
+    'image:previewDataUrl', 'image:process',
+    'image:compress',       'photoStudio:render',
+    'signature:process',    'image:cancel',
+    'pdf:inspect',          'pdf:readBytes',
+    'pdf:checkTools',       'pdf:merge',
+    'pdf:split',            'pdf:extractPages',
+    'pdf:deletePages',      'pdf:reorderPages',
+    'pdf:rotate',           'pdf:imagesToPdf',
+    'pdf:convertPageSize',  'pdf:compress',
+    'pdf:saveRenderedPage', 'ocr:recognize',
+    'ocr:batch',            'ocr:saveText',
+    'ocr:cancel',           'preset:list',
+    'preset:get',           'preset:create',
+    'preset:update',        'preset:duplicate',
+    'preset:delete',        'preset:toggleFavorite',
+    'preset:exportJson',    'preset:importJson'
+  ]
+}
+12:15:43.547 > All IPC handlers registered
+[19016:1126/121543.619:ERROR:net\disk_cache\cache_util_win.cc:25] Unable to move the cache: Access is denied. (0x5)
+[19016:1126/121543.629:ERROR:net\disk_cache\disk_cache.cc:293] Unable to create cache
+[19016:1126/121543.629:ERROR:gpu\ipc\host\gpu_disk_cache.cc:737] Gpu Cache Creation failed: -2
+[19016:1126/121543.630:ERROR:net\disk_cache\cache_util_win.cc:25] Unable to move the cache: Access is denied. (0x5)
+[19016:1126/121543.630:ERROR:net\disk_cache\disk_cache.cc:293] Unable to create cache
+[19016:1126/121543.630:ERROR:gpu\ipc\host\gpu_disk_cache.cc:737] Gpu Cache Creation failed: -2
+[19016:1126/121543.632:ERROR:net\disk_cache\cache_util_win.cc:25] Unable to move the cache: Access is denied. (0x5)
+[19016:1126/121543.632:ERROR:net\disk_cache\disk_cache.cc:293] Unable to create cache
+[19016:1126/121543.632:ERROR:gpu\ipc\host\gpu_disk_cache.cc:737] Gpu Cache Creation failed: -2
+[19016:1126/121543.632:ERROR:net\disk_cache\cache_util_win.cc:25] Unable to move the cache: Access is denied. (0x5)
+[19016:1126/121543.632:ERROR:net\disk_cache\disk_cache.cc:293] Unable to create cache
+[19016:1126/121543.632:ERROR:gpu\ipc\host\gpu_disk_cache.cc:737] Gpu Cache Creation failed: -2
+[19016:1126/121543.715:ERROR:net\disk_cache\cache_util_win.cc:25] Unable to move the cache: Access is denied. (0x5)
+[19016:1126/121543.716:ERROR:net\disk_cache\disk_cache.cc:293] Unable to create cache
+[19016:1126/121543.716:ERROR:gpu\ipc\host\gpu_disk_cache.cc:737] Gpu Cache Creation failed: -2

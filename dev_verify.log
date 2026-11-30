@@ -1,0 +1,74 @@
+
+> formease@1.0.0 dev
+> electron-vite dev
+
+[36mvite v8.3.8 [32mbuilding ssr environment for development...[36m[39m
+transforming...
+✓ 43 modules transformed.
+rendering chunks...
+dist/main/image.worker.js                           1.44 kB
+dist/main/pdf.worker.js                             1.83 kB
+dist/main/chunks/bmp-BBUSGEeg.js                    4.61 kB
+dist/main/chunks/pdf.processor-DC8CwaCL.js         17.84 kB
+dist/main/chunks/signature.processor-c0wNTxuo.js   43.52 kB
+dist/main/index.js                                114.90 kB
+
+[32m✓ built in 99ms[39m
+[32m
+electron main process built successfully[39m
+[90m
+-----
+[39m
+[36mvite v8.3.8 [32mbuilding ssr environment for development...[36m[39m
+transforming...
+✓ 3 modules transformed.
+rendering chunks...
+dist/preload/index.js  7.04 kB
+
+[32m✓ built in 27ms[39m
+[32m
+electron preload scripts built successfully[39m
+[90m
+-----
+[39m
+[32mdev server running for the electron renderer process at:
+[39m
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+[32m
+starting electron app...
+[39m
+
+12:16:38.612 > FormEase main process starting { version: '1.0.0', platform: 'win32' }
+[db] Detected legacy pre-migration database; backing up and recreating for Drizzle migrations
+[db] Database initialized at C:\Users\Satyaban\AppData\Roaming\formease\data\formease.db
+12:16:38.794 > Database initialized successfully
+12:16:38.796 > Registering IPC handlers {
+  channels: [
+    'settings:get',         'settings:set',
+    'settings:getAll',      'system:getInfo',
+    'system:getVersion',    'project:list',
+    'project:create',       'project:delete',
+    'dialog:openFile',      'dialog:openDirectory',
+    'dialog:saveFile',      'db:backup',
+    'db:restore',           'db:cleanupHistory',
+    'recentFiles:list',     'image:inspect',
+    'image:previewDataUrl', 'image:process',
+    'image:compress',       'photoStudio:render',
+    'signature:process',    'image:cancel',
+    'pdf:inspect',          'pdf:readBytes',
+    'pdf:checkTools',       'pdf:merge',
+    'pdf:split',            'pdf:extractPages',
+    'pdf:deletePages',      'pdf:reorderPages',
+    'pdf:rotate',           'pdf:imagesToPdf',
+    'pdf:convertPageSize',  'pdf:compress',
+    'pdf:saveRenderedPage', 'ocr:recognize',
+    'ocr:batch',            'ocr:saveText',
+    'ocr:cancel',           'preset:list',
+    'preset:get',           'preset:create',
+    'preset:update',        'preset:duplicate',
+    'preset:delete',        'preset:toggleFavorite',
+    'preset:exportJson',    'preset:importJson'
+  ]
+}
+12:16:38.799 > All IPC handlers registered
