@@ -24,7 +24,7 @@ const PresetPackManifestSchema = z.object({
 })
 
 export const DEFAULT_PRESET_PACK_URL =
-  'https://raw.githubusercontent.com/dastechsolution/formease/main/resources/preset-pack.json'
+  'https://raw.githubusercontent.com/Satyaban-DTS/FormEase/main/resources/preset-pack.json'
 
 export class UpdaterService {
   private state: AppUpdateState = {

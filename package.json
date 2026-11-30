@@ -1,6 +1,6 @@
 {
   "name": "formease",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Prepare. Optimize. Apply. — Professional document preparation for online application forms.",
   "main": "./dist/main/index.js",
   "homepage": ".",

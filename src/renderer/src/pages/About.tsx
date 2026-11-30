@@ -31,7 +31,7 @@ export function About() {
   })
   const [autoCheck, setAutoCheck] = useState(false)
   const [presetFeedUrl, setPresetFeedUrl] = useState(
-    'https://raw.githubusercontent.com/dastechsolution/formease/main/resources/preset-pack.json',
+    'https://raw.githubusercontent.com/Satyaban-DTS/FormEase/main/resources/preset-pack.json',
   )
   const [presetResult, setPresetResult] = useState<PresetPackCheckResult | null>(null)
   const [presetBusy, setPresetBusy] = useState(false)
@@ -200,13 +200,13 @@ export function About() {
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Source & Releases</span>
                 <a
-                  href="https://github.com/dastechsolution/formease"
+                  href="https://github.com/Satyaban-DTS/FormEase"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 text-primary hover:underline"
                 >
                   <GitBranch className="h-3.5 w-3.5" />
-                  github.com/dastechsolution/formease
+                  github.com/Satyaban-DTS/FormEase
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </div>

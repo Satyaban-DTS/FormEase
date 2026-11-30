@@ -5,8 +5,8 @@ npmRebuild: false
 
 publish:
   provider: github
-  owner: dastechsolution
-  repo: formease
+  owner: Satyaban-DTS
+  repo: FormEase
 
 directories:
   output: release/${version}
