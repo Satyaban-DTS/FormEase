@@ -170,6 +170,13 @@ const api = {
       return () => ipcRenderer.removeListener('updater:status', listener)
     },
   },
+  network: {
+    getStatus: () => ipcRenderer.invoke('network:getStatus'),
+    getConfig: () => ipcRenderer.invoke('network:getConfig'),
+    saveConfig: (patch: unknown) => ipcRenderer.invoke('network:saveConfig', patch),
+    enhanceOcr: (text: string, languages: string[]) =>
+      ipcRenderer.invoke('network:enhanceOcr', { text, languages }),
+  },
 }
 
 if (process.contextIsolated) {

@@ -17,7 +17,10 @@ import {
   Upload,
   Settings as SettingsIcon,
   ShieldCheck,
+  Wifi,
+  WifiOff,
 } from 'lucide-react'
+import type { NetworkStatus, OnlineEnhancementConfig } from '@shared/types/network.types'
 import { useAppStore, type Theme, type Language } from '../stores/app.store'
 import { cn } from '../lib/utils'
 import { useQuery } from '@tanstack/react-query'
@@ -48,6 +51,14 @@ export function Settings() {
   const [defaultQuality, setDefaultQuality] = useState(85)
   const [defaultDpi, setDefaultDpi] = useState(300)
   const [defaultUnit, setDefaultUnit] = useState('px')
+  const [netStatus, setNetStatus] = useState<NetworkStatus | null>(null)
+  const [onlineCfg, setOnlineCfg] = useState<OnlineEnhancementConfig>({
+    enabled: false,
+    ocrEndpointUrl: '',
+    imageEndpointUrl: '',
+    apiKey: '',
+    model: 'gpt-4o-mini',
+  })
   const [banner, setBanner] = useState<{ type: 'error' | 'success'; text: string } | null>(null)
 
   useEffect(() => {
@@ -61,7 +72,24 @@ export function Settings() {
         if (typeof d.defaultUnit === 'string') setDefaultUnit(d.defaultUnit)
       }
     })
+    window.api.network.getStatus().then((res) => {
+      if (res.ok && res.data?.status) setNetStatus(res.data.status)
+    })
+    window.api.network.getConfig().then((res) => {
+      if (res.ok && res.data?.config) setOnlineCfg(res.data.config)
+    })
   }, [])
+
+  const handleSaveOnlineConfig = async () => {
+    const res = await window.api.network.saveConfig(onlineCfg)
+    if (res.ok && res.data) {
+      setOnlineCfg(res.data.config)
+      setNetStatus(res.data.status)
+      setBanner({ type: 'success', text: t('notifications.saved') })
+    } else {
+      setBanner({ type: 'error', text: res.error ?? 'Invalid online configuration' })
+    }
+  }
 
   const handleSaveDefaults = async () => {
     if (defaultQuality < 1 || defaultQuality > 100) {
@@ -349,6 +377,91 @@ export function Settings() {
                   className="rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 cursor-pointer"
                 >
                   {t('settings.saveDefaults')}
+                </button>
+              </div>
+            </div>
+          </SettingsSection>
+
+          <SettingsSection title="Online Connectivity & Output Enhancement" icon={Wifi}>
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-muted/30 px-3.5 py-2.5 text-xs">
+                <div className="flex items-center gap-2">
+                  {netStatus?.isOnline ? (
+                    <Wifi className="h-4 w-4 text-emerald-500" />
+                  ) : (
+                    <WifiOff className="h-4 w-4 text-amber-500" />
+                  )}
+                  <span className="font-medium text-foreground">
+                    {netStatus?.isOnline
+                      ? 'Internet Connected'
+                      : 'Offline — All tools running 100% locally'}
+                  </span>
+                </div>
+                <label className="flex items-center gap-2 font-medium text-foreground cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={onlineCfg.enabled}
+                    onChange={(e) =>
+                      setOnlineCfg((p) => ({ ...p, enabled: e.target.checked }))
+                    }
+                  />
+                  Enable Online Enhancements
+                </label>
+              </div>
+
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                When enabled and internet is available, supported tools (such as OCR text
+                cleanup) can use your configured HTTPS endpoint to improve output. If offline or
+                unconfigured, FormEase automatically falls back to local processing.
+              </p>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <label className="mb-1 block text-xs font-medium text-muted-foreground">
+                    HTTPS OCR Refinement Endpoint (OpenAI-compatible)
+                  </label>
+                  <input
+                    type="url"
+                    value={onlineCfg.ocrEndpointUrl}
+                    onChange={(e) =>
+                      setOnlineCfg((p) => ({ ...p, ocrEndpointUrl: e.target.value }))
+                    }
+                    placeholder="https://api.openai.com/v1/chat/completions"
+                    className="w-full rounded-xl border border-border bg-background px-3 py-1.5 text-xs font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-muted-foreground">
+                    API Key (stored locally)
+                  </label>
+                  <input
+                    type="password"
+                    value={onlineCfg.apiKey}
+                    onChange={(e) => setOnlineCfg((p) => ({ ...p, apiKey: e.target.value }))}
+                    placeholder="sk-..."
+                    className="w-full rounded-xl border border-border bg-background px-3 py-1.5 text-xs font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-muted-foreground">
+                    Model
+                  </label>
+                  <input
+                    type="text"
+                    value={onlineCfg.model}
+                    onChange={(e) => setOnlineCfg((p) => ({ ...p, model: e.target.value }))}
+                    className="w-full rounded-xl border border-border bg-background px-3 py-1.5 text-xs font-mono"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => void handleSaveOnlineConfig()}
+                  className="rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 cursor-pointer"
+                >
+                  Save Online Settings
                 </button>
               </div>
             </div>

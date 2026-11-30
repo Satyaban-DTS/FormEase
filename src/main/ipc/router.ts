@@ -13,6 +13,7 @@ import { registerBatchHandlers } from './batch.ipc'
 import { registerWizardHandlers } from './wizard.ipc'
 import { registerPhotoSheetHandlers } from './photoSheet.ipc'
 import { registerUpdaterHandlers } from './updater.ipc'
+import { registerNetworkHandlers } from './network.ipc'
 
 const ALLOWED_CHANNELS = new Set([
   'settings:get',
@@ -100,6 +101,10 @@ const ALLOWED_CHANNELS = new Set([
   'updater:installApp',
   'updater:checkPresets',
   'updater:applyPresets',
+  'network:getStatus',
+  'network:getConfig',
+  'network:saveConfig',
+  'network:enhanceOcr',
 ])
 
 export function registerAllIpcHandlers(ipcMain: IpcMain): void {
@@ -118,6 +123,7 @@ export function registerAllIpcHandlers(ipcMain: IpcMain): void {
   registerWizardHandlers(ipcMain)
   registerPhotoSheetHandlers(ipcMain)
   registerUpdaterHandlers(ipcMain)
+  registerNetworkHandlers(ipcMain)
 
   log.info('All IPC handlers registered')
 }

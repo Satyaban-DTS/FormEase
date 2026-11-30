@@ -43,6 +43,11 @@ import type {
   PresetPackCheckResult,
   RemotePresetEntry,
 } from '../shared/types/updater.types'
+import type {
+  NetworkStatus,
+  OnlineEnhancementConfig,
+  OnlineOcrEnhanceResult,
+} from '../shared/types/network.types'
 
 interface Settings {
   get: (key: string) => Promise<{ ok: boolean; data?: { value: unknown }; error?: string }>
@@ -381,6 +386,23 @@ interface FormEaseApi {
       error?: string
     }>
     onStatus: (cb: (state: AppUpdateState) => void) => () => void
+  }
+  network: {
+    getStatus: () => Promise<{ ok: boolean; data?: { status: NetworkStatus }; error?: string }>
+    getConfig: () => Promise<{
+      ok: boolean
+      data?: { config: OnlineEnhancementConfig }
+      error?: string
+    }>
+    saveConfig: (patch: Partial<OnlineEnhancementConfig>) => Promise<{
+      ok: boolean
+      data?: { config: OnlineEnhancementConfig; status: NetworkStatus }
+      error?: string
+    }>
+    enhanceOcr: (
+      text: string,
+      languages: string[],
+    ) => Promise<{ ok: boolean; data?: { result: OnlineOcrEnhanceResult }; error?: string }>
   }
 }
 

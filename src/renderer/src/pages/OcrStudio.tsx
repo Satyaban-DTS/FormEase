@@ -468,6 +468,25 @@ export function OcrStudio() {
             </div>
             <div className="flex items-center gap-1.5">
               <button
+                onClick={async () => {
+                  if (!extractedText) return
+                  const res = await window.api.network.enhanceOcr(extractedText, languages)
+                  if (res.ok && res.data?.result) {
+                    setExtractedText(res.data.result.text)
+                    if (res.data.result.usedOnline) {
+                      toast.success(res.data.result.note)
+                    } else {
+                      toast.info(res.data.result.note)
+                    }
+                  }
+                }}
+                disabled={!extractedText || isRunning}
+                title="Refine OCR text online if connected & configured (falls back to local offline output)"
+                className="px-2.5 py-1 rounded border border-border text-xs hover:bg-muted disabled:opacity-40 cursor-pointer flex items-center gap-1"
+              >
+                Refine Online
+              </button>
+              <button
                 onClick={handleCopy}
                 disabled={!extractedText}
                 className="px-2.5 py-1 rounded border border-border text-xs hover:bg-muted disabled:opacity-40 cursor-pointer flex items-center gap-1"

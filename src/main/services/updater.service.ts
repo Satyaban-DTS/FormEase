@@ -34,6 +34,17 @@ export class UpdaterService {
   private initialized = false
   private onStateChange?: (state: AppUpdateState) => void
 
+  static formatUpdaterError(err: unknown): string {
+    const raw = err instanceof Error ? err.message : String(err)
+    if (/\b404\b/.test(raw) || /releases\.atom/i.test(raw) || /latest\.yml/i.test(raw)) {
+      return 'No published release was found at the configured GitHub repository (404). Make sure the repository is public and has a published release with latest.yml.'
+    }
+    if (/ERR_INTERNET_DISCONNECTED|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN/i.test(raw)) {
+      return 'Unable to reach the update server. Check your internet connection and try again.'
+    }
+    return raw.split(/\s*Headers:\s*\{/i)[0].trim() || 'Update check failed.'
+  }
+
   init(getWindow: () => BrowserWindow | null): void {
     if (this.initialized) return
     this.initialized = true
@@ -105,7 +116,7 @@ export class UpdaterService {
     autoUpdater.on('error', (err) => {
       emit({
         status: 'error',
-        message: err instanceof Error ? err.message : String(err),
+        message: UpdaterService.formatUpdaterError(err),
         checkedAt: new Date().toISOString(),
       })
     })
@@ -132,7 +143,7 @@ export class UpdaterService {
       this.state = {
         ...this.state,
         status: 'error',
-        message: err instanceof Error ? err.message : 'Unable to reach GitHub Releases.',
+        message: UpdaterService.formatUpdaterError(err),
         checkedAt: new Date().toISOString(),
       }
     }

@@ -43,6 +43,7 @@ describe('UpdaterService (App & Feature Preset Pack Updates)', () => {
       },
     })
 
+    const uniqueExamName = `GATE 2027 Photo ${randomUUID().slice(0, 6)}`
     const rawManifest = {
       schemaVersion: 1,
       packVersion: '2026.11',
@@ -54,7 +55,7 @@ describe('UpdaterService (App & Feature Preset Pack Updates)', () => {
           config: { schemaVersion: 1, verificationStatus: 'example', isFavorite: false },
         },
         {
-          name: 'GATE 2027 Photo',
+          name: uniqueExamName,
           category: 'competitive-examinations',
           config: {
             schemaVersion: 1,
@@ -87,7 +88,7 @@ describe('UpdaterService (App & Feature Preset Pack Updates)', () => {
     )
     expect(parsed.totalInPack).toBe(2)
     expect(parsed.newPresets).toHaveLength(1)
-    expect(parsed.newPresets[0].name).toBe('GATE 2027 Photo')
+    expect(parsed.newPresets[0].name).toBe(uniqueExamName)
 
     const updater = new UpdaterService()
     const applied = updater.applyPresetPackUpdates(parsed.newPresets)
@@ -96,5 +97,16 @@ describe('UpdaterService (App & Feature Preset Pack Updates)', () => {
     // Re-applying is idempotent
     const appliedAgain = updater.applyPresetPackUpdates(parsed.newPresets)
     expect(appliedAgain.installedCount).toBe(0)
+  })
+
+  it('formats verbose GitHub 404 and network errors into clean user messages', () => {
+    const msg404 = UpdaterService.formatUpdaterError(
+      new Error('404 "method: GET url: https://github.com/x/y/releases.atom" Headers: { "server": "github.com" }'),
+    )
+    expect(msg404).toContain('No published release was found')
+    expect(msg404).not.toContain('Headers:')
+
+    const msgNet = UpdaterService.formatUpdaterError(new Error('net::ERR_INTERNET_DISCONNECTED'))
+    expect(msgNet).toContain('Unable to reach the update server')
   })
 })

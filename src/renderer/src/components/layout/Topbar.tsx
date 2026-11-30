@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Moon, Sun, Monitor, Sparkles, ShieldCheck } from 'lucide-react'
+import { Moon, Sun, Monitor, Sparkles, ShieldCheck, Wifi } from 'lucide-react'
+import type { NetworkStatus } from '@shared/types/network.types'
 import { useAppStore, type Theme } from '../../stores/app.store'
 import { cn } from '../../lib/utils'
 
@@ -37,6 +39,24 @@ export function Topbar() {
   const navigate = useNavigate()
   const { theme, setTheme, appVersion } = useAppStore()
   const { t } = useTranslation()
+  const [netStatus, setNetStatus] = useState<NetworkStatus | null>(null)
+
+  useEffect(() => {
+    const refresh = () => {
+      window.api.network.getStatus().then((res) => {
+        if (res.ok && res.data?.status) setNetStatus(res.data.status)
+      })
+    }
+    refresh()
+    window.addEventListener('online', refresh)
+    window.addEventListener('offline', refresh)
+    const interval = setInterval(refresh, 30_000)
+    return () => {
+      window.removeEventListener('online', refresh)
+      window.removeEventListener('offline', refresh)
+      clearInterval(interval)
+    }
+  }, [pathname])
 
   const titleKey = PAGE_TITLE_KEYS[pathname]
   const pageTitle = titleKey ? t(titleKey) : t('app.name')
@@ -48,10 +68,31 @@ export function Topbar() {
         <h1 data-testid="topbar-title" className="text-sm font-semibold text-foreground truncate">
           {pageTitle}
         </h1>
-        <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-          <ShieldCheck className="w-3 h-3" />
-          Offline Ready
-        </span>
+        {netStatus?.mode === 'online-enhanced' ? (
+          <button
+            type="button"
+            onClick={() => navigate('/settings')}
+            title="Internet connected & online enhancements enabled (falls back to local if offline)"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-medium text-indigo-600 dark:text-indigo-400 cursor-pointer"
+          >
+            <Wifi className="w-3 h-3" />
+            Online Enhanced
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => navigate('/settings')}
+            title={
+              netStatus?.isOnline
+                ? 'Running 100% locally (enable Online Enhancements in Settings if desired)'
+                : 'No internet detected — running 100% locally'
+            }
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 cursor-pointer"
+          >
+            <ShieldCheck className="w-3 h-3" />
+            Offline Local
+          </button>
+        )}
       </div>
 
       {/* Right controls */}
