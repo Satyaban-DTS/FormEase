@@ -2,6 +2,9 @@ appId: com.formease.desktop
 productName: FormEase
 copyright: Copyright © 2026 Das Tech Solution
 npmRebuild: false
+compression: maximum
+electronLanguages:
+  - en-US
 
 publish:
   provider: github
@@ -15,6 +18,20 @@ directories:
 files:
   - dist/**/*
   - package.json
+  - "!node_modules/**/*.map"
+  - "!node_modules/**/*.d.ts"
+  - "!node_modules/**/*.md"
+  - "!node_modules/**/test/**"
+  - "!node_modules/**/tests/**"
+  - "!node_modules/**/__tests__/**"
+  - "!node_modules/@img/sharp-wasm32/**"
+  - "!node_modules/better-sqlite3/deps/**"
+  - "!node_modules/better-sqlite3/src/**"
+  - "!node_modules/pdf-lib/dist/**"
+  - "!node_modules/pdf-lib/es/**"
+  - "!node_modules/pdf-lib/src/**"
+  - "!node_modules/pdf-lib/ts3.4/**"
+  - "!node_modules/zod/src/**"
 
 extraResources:
   - from: resources/fonts
